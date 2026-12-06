@@ -1,0 +1,13 @@
+meta:
+  environment: static
+  toolchain:
+    name: static
+    version: 1.0
+
+build:
+  skip: true
+
+run:
+  persistenceMount: /data
+  containerPort: 80
+  servicePort: 80
