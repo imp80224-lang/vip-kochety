@@ -3,469 +3,194 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>VIP Кочеты — Приватная база отдыха и рыбалки</title>
+  <title>VIP Кочеты — База отдыха и рыбалки</title>
   <style>
     :root {
-      --bg: #0c1310;
-      --surface: #141f1a;
-      --surface-light: #1c2b24;
-      --text: #f5f0e6;
-      --text-muted: #a3b5ab;
-      --gold: #e0a358;
-      --gold-grad: linear-gradient(135deg, #e7ae66 0%, #c27d32 100%);
-      --border: rgba(224, 163, 88, 0.28);
+      --bg: #0c1310; --card: #15211c; --card2: #1d2d26;
+      --text: #f5f0e6; --muted: #9eb0a6; --gold: #e0a358;
+      --border: rgba(224,163,88,0.28);
     }
-
     [data-theme="light"] {
-      --bg: #f6f3ec;
-      --surface: #ffffff;
-      --surface-light: #ede8dd;
-      --text: #16221c;
-      --text-muted: #55665d;
-      --gold: #b57022;
-      --gold-grad: linear-gradient(135deg, #c98232 0%, #9c5b14 100%);
-      --border: rgba(22, 34, 28, 0.14);
+      --bg: #f6f3ec; --card: #ffffff; --card2: #ece6d9;
+      --text: #16221c; --muted: #5a6b62; --gold: #b87324;
+      --border: rgba(22,34,28,0.14);
     }
-
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
-
+    * { box-sizing: border-box; margin: 0; padding: 0; }
     body {
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-      background-color: var(--bg);
-      color: var(--text);
-      line-height: 1.5;
-      overflow-x: hidden;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg); color: var(--text); line-height: 1.5;
     }
-
-    h1, h2, h3, .serif {
-      font-family: Georgia, "Times New Roman", serif;
-      font-weight: 700;
-      line-height: 1.15;
-    }
-
-    .container {
-      width: 100%;
-      max-width: 1080px;
-      margin: 0 auto;
-      padding: 0 16px;
-    }
-
-    /* Шапка */
+    .wrap { max-width: 960px; margin: 0 auto; padding: 0 16px; }
     header {
-      position: fixed;
-      top: 0;
-      left: 0;
-      width: 100%;
-      z-index: 999;
-      background: rgba(12, 19, 16, 0.92);
-      border-bottom: 1px solid var(--border);
+      position: sticky; top: 0; z-index: 99;
+      background: var(--card); border-bottom: 1px solid var(--border);
+      padding: 14px 0;
     }
-
-    [data-theme="light"] header {
-      background: rgba(246, 243, 236, 0.94);
-    }
-
-    .nav-bar {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      height: 62px;
-    }
-
-    .brand {
-      font-family: Georgia, serif;
-      font-size: 19px;
-      font-weight: 700;
-      color: var(--gold);
-      letter-spacing: 0.5px;
-    }
-
-    .nav-actions {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-    }
-
-    .theme-pill {
-      background: var(--surface-light);
-      border: 1px solid var(--border);
-      color: var(--text);
-      padding: 7px 12px;
-      border-radius: 20px;
-      font-size: 12px;
-      font-weight: 600;
-      cursor: pointer;
-    }
-
+    .nav { display: flex; justify-content: space-between; align-items: center; }
+    .logo { font-family: Georgia, serif; font-size: 20px; font-weight: 700; color: var(--gold); }
     .btn-sm {
-      background: var(--gold-grad);
-      color: #111;
-      font-weight: 700;
-      font-size: 12px;
-      padding: 8px 14px;
-      border-radius: 20px;
-      text-decoration: none;
+      background: var(--card2); border: 1px solid var(--border); color: var(--text);
+      padding: 7px 14px; border-radius: 20px; font-size: 13px; font-weight: 600; cursor: pointer;
     }
-
-    [data-theme="light"] .btn-sm,
-    [data-theme="light"] .btn-primary {
-      color: #fff;
-    }
-
-    /* Первый экран */
     .hero {
-      padding: 82px 0 30px;
+      margin-top: 20px; border-radius: 22px; overflow: hidden;
+      background: linear-gradient(145deg, #1b3328 0%, #3d2a14 55%, #111a16 100%);
+      border: 1px solid var(--border); padding: 28px 20px; color: #f5f0e6;
+      box-shadow: 0 18px 40px rgba(0,0,0,0.4);
     }
-
-    .hero-card {
-      border-radius: 22px;
-      overflow: hidden;
-      border: 1px solid var(--border);
-      background: var(--surface);
-      box-shadow: 0 18px 45px rgba(0, 0, 0, 0.45);
+    .badge {
+      display: inline-block; padding: 5px 12px; border-radius: 20px;
+      background: rgba(0,0,0,0.4); border: 1px solid rgba(224,163,88,0.4);
+      color: #e0a358; font-size: 11px; font-weight: 700; margin-bottom: 14px;
     }
-
-    .hero-visual {
-      position: relative;
-      height: 310px;
-      width: 100%;
-      background: linear-gradient(135deg, #1d352a 0%, #3a2b18 50%, #101a15 100%);
+    h1 { font-family: Georgia, serif; font-size: 32px; line-height: 1.15; margin-bottom: 12px; }
+    h1 i { color: #e0a358; }
+    .hero p { font-size: 14px; color: #d5dfd9; margin-bottom: 22px; }
+    .btn {
+      display: block; width: 100%; text-align: center; padding: 15px;
+      border-radius: 12px; font-weight: 700; font-size: 15px; text-decoration: none;
+      background: linear-gradient(135deg, #e7ae66 0%, #c27d32 100%); color: #111; border: none; cursor: pointer;
     }
-
-    .hero-visual img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      display: block;
+    .btn-sec {
+      display: block; width: 100%; text-align: center; padding: 14px; margin-top: 10px;
+      border-radius: 12px; font-weight: 600; font-size: 14px; text-decoration: none;
+      background: rgba(255,255,255,0.1); color: #fff; border: 1px solid rgba(255,255,255,0.2);
     }
-
-    .hero-visual::after {
-      content: '';
-      position: absolute;
-      inset: 0;
-      background: linear-gradient(180deg, rgba(12,19,16,0.1) 0%, rgba(12,19,16,0.96) 100%);
+    .grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; margin-top: 18px; }
+    .box {
+      background: var(--card); border: 1px solid var(--border);
+      border-radius: 16px; padding: 16px;
     }
-
-    [data-theme="light"] .hero-visual::after {
-      background: linear-gradient(180deg, rgba(255,255,255,0.05) 0%, rgba(255,255,255,0.98) 100%);
+    .num { font-family: Georgia, serif; font-size: 24px; font-weight: 700; color: var(--gold); }
+    .lbl { font-size: 12px; color: var(--muted); margin-top: 4px; }
+    h2 { font-family: Georgia, serif; font-size: 26px; margin: 32px 0 14px; }
+    .loc {
+      background: var(--card); border: 1px solid var(--border);
+      border-radius: 18px; padding: 18px; margin-bottom: 12px;
     }
-
-    .hero-tag {
-      position: absolute;
-      top: 14px;
-      left: 14px;
-      z-index: 2;
-      background: rgba(12, 19, 16, 0.8);
-      border: 1px solid var(--border);
-      color: var(--gold);
-      font-size: 11px;
-      font-weight: 600;
-      padding: 6px 12px;
-      border-radius: 20px;
+    .loc h3 { font-family: Georgia, serif; font-size: 21px; margin-bottom: 6px; color: var(--gold); }
+    .loc p { font-size: 13px; color: var(--muted); margin-bottom: 10px; }
+    .tag {
+      display: inline-block; font-size: 11px; padding: 4px 10px; margin: 2px 4px 2px 0;
+      border-radius: 12px; background: var(--card2); color: var(--gold); border: 1px solid var(--border);
     }
-
-    .hero-content {
-      position: relative;
-      z-index: 2;
-      padding: 0 20px 26px;
-      margin-top: -65px;
+    .calc {
+      background: var(--card); border: 1px solid var(--border);
+      border-radius: 20px; padding: 20px 16px;
     }
-
-    .hero-content h1 {
-      font-size: 30px;
-      margin-bottom: 12px;
+    .opt {
+      background: var(--bg); border: 1px solid var(--border); padding: 13px;
+      border-radius: 12px; margin-bottom: 8px; cursor: pointer;
+      display: flex; justify-content: space-between; font-size: 14px; font-weight: 600;
     }
-
-    .hero-content h1 span {
-      color: var(--gold);
-      font-style: italic;
+    .opt.active { border-color: var(--gold); background: rgba(224,163,88,0.16); }
+    .opt span:last-child { color: var(--gold); }
+    .total {
+      text-align: center; padding: 16px; margin-top: 14px;
+      border-radius: 14px; border: 1px solid var(--gold); background: var(--bg);
     }
-
-    .hero-content p {
-      font-size: 14px;
-      color: var(--text-muted);
-      margin-bottom: 22px;
-    }
-
-    .btn-group {
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-    }
-
-    @media (min-width: 640px) {
-      .hero-visual { height: 420px; }
-      .hero-content { padding: 0 36px 36px; margin-top: -90px; }
-      .hero-content h1 { font-size: 46px; }
-      .btn-group { flex-direction: row; }
-    }
-
-    .btn-primary {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      background: var(--gold-grad);
-      color: #111;
-      font-weight: 700;
-      font-size: 15px;
-      padding: 15px 24px;
-      border-radius: 12px;
-      text-decoration: none;
-      border: none;
-      cursor: pointer;
-    }
-
-    .btn-secondary {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      background: var(--surface-light);
-      border: 1px solid var(--border);
-      color: var(--text);
-      font-weight: 600;
-      font-size: 15px;
-      padding: 14px 24px;
-      border-radius: 12px;
-      text-decoration: none;
-    }
-
-    /* Преимущества */
-    .stats-grid {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 10px;
-      margin-top: 16px;
-    }
-
-    @media (min-width: 768px) {
-      .stats-grid { grid-template-columns: repeat(4, 1fr); gap: 16px; }
-    }
-
-    .stat-item {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 16px;
-    }
-
-    .stat-num {
-      font-family: Georgia, serif;
-      font-size: 24px;
-      font-weight: 700;
-      color: var(--gold);
-      margin-bottom: 4px;
-    }
-
-    .stat-label {
-      font-size: 12px;
-      color: var(--text-muted);
-    }
-
-    /* Секции */
-    section {
-      padding: 40px 0;
-    }
-
-    .sec-sub {
-      color: var(--gold);
-      font-size: 11px;
-      text-transform: uppercase;
-      letter-spacing: 1.5px;
-      font-weight: 700;
-      margin-bottom: 6px;
-    }
-
-    .sec-head {
-      margin-bottom: 22px;
-    }
-
-    .sec-head h2 {
-      font-size: 28px;
-    }
-
-    .cards-grid {
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: 16px;
-    }
-
-    @media (min-width: 768px) {
-      .cards-grid { grid-template-columns: repeat(3, 1fr); }
-    }
-
-    .loc-card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 18px;
-      overflow: hidden;
-    }
-
-    .loc-img-wrap {
-      height: 190px;
-      background: linear-gradient(135deg, #1b3127 0%, #2f2416 100%);
-      position: relative;
-    }
-
-    .loc-img-wrap img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      display: block;
-    }
-
-    .loc-badge {
-      position: absolute;
-      bottom: 10px;
-      left: 10px;
-      background: rgba(12, 19, 16, 0.85);
-      color: #fff;
-      font-size: 11px;
-      padding: 4px 10px;
-      border-radius: 8px;
-      border: 1px solid var(--border);
-    }
-
-    .loc-body {
-      padding: 18px;
-    }
-
-    .loc-body h3 {
-      font-size: 22px;
-      margin-bottom: 8px;
-    }
-
-    .loc-body p {
-      font-size: 13px;
-      color: var(--text-muted);
-      margin-bottom: 12px;
-    }
-
-    .chips {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 6px;
-    }
-
-    .chip {
-      font-size: 11px;
-      padding: 4px 9px;
-      border-radius: 14px;
-      background: var(--surface-light);
-      color: var(--gold);
-      border: 1px solid var(--border);
-    }
-
-    /* Калькулятор */
-    .calc-box {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 22px;
-      padding: 22px 18px;
-    }
-
-    .calc-step {
-      margin-bottom: 20px;
-    }
-
-    .calc-step-title {
-      font-size: 14px;
-      font-weight: 700;
-      margin-bottom: 10px;
-    }
-
-    .pill-grid {
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: 8px;
-    }
-
-    @media (min-width: 650px) {
-      .pill-grid { grid-template-columns: repeat(3, 1fr); }
-    }
-
-    .select-card {
-      background: var(--bg);
-      border: 1px solid var(--border);
-      padding: 13px 14px;
-      border-radius: 12px;
-      cursor: pointer;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-    }
-
-    .select-card.active {
-      border-color: var(--gold);
-      background: rgba(224, 163, 88, 0.14);
-    }
-
-    .select-card-name {
-      font-size: 13px;
-      font-weight: 600;
-    }
-
-    .select-card-price {
-      font-size: 13px;
-      color: var(--gold);
-      font-weight: 700;
-    }
-
-    .total-panel {
-      background: var(--bg);
-      border: 1px solid var(--gold);
-      border-radius: 16px;
-      padding: 18px;
-      text-align: center;
-    }
-
-    .total-amount {
-      font-family: Georgia, serif;
-      font-size: 38px;
-      font-weight: 700;
-      color: var(--gold);
-      margin: 4px 0 14px;
-    }
-
-    footer {
-      border-top: 1px solid var(--border);
-      padding: 36px 0 46px;
-      text-align: center;
-    }
-
-    .footer-links {
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-      margin-top: 18px;
-    }
-
-    @media (min-width: 600px) {
-      .footer-links { flex-direction: row; justify-content: center; }
-    }
+    .price { font-family: Georgia, serif; font-size: 36px; font-weight: 700; color: var(--gold); margin: 4px 0 12px; }
+    footer { text-align: center; padding: 34px 0 44px; color: var(--muted); font-size: 13px; }
   </style>
 </head>
 <body>
-
   <header>
-    <div class="container nav-bar">
-      <div class="brand">VIP КОЧЕТЫ</div>
-      <div class="nav-actions">
-        <button class="theme-pill" onclick="toggleTheme()">
-          <span id="tIcon">☀️</span>
-          <span id="tText">День</span>
-        </button>
-        <a href="#calc" class="btn-sm">Бронь</a>
-      </div>
+    <div class="wrap nav">
+      <div class="logo">VIP КОЧЕТЫ</div>
+      <button class="btn-sm" onclick="toggleTheme()" id="tBtn">☀️ День</button>
     </div>
   </header>
 
-  <main>
-    <section class="hero">
-      <div class="container">
-        <div class="hero-card">
-          <div class="hero-visual">
-            <div class="hero-tag">30 км от Краснодара • р. Кочеты</div>
+  <div class="wrap">
+    <div class="hero">
+      <div class="badge">30 КМ ОТ КРАСНОДАРА • СТ. СТАРОМЫШАСТОВСКАЯ</div>
+      <h1>Ваш личный берег для <i>идеальной перезагрузки</i></h1>
+      <p>Закрытая территория всего на 2 гостевых дома. Жаркая баня на дровах, панорамный чан у воды, пирс для рыбалки и сервис уровня «всё включено».</p>
+      <a href="#calc" class="btn">Рассчитать стоимость отдыха</a>
+      <a href="https://t.me" target="_blank" class="btn-sec">Смотреть фото в Telegram</a>
+    </div>
+
+    <div class="grid">
+      <div class="box"><div class="num">2 дома</div><div class="lbl">До 4 гостей в каждом. Полная приватность.</div></div>
+      <div class="box"><div class="num">30 мин</div><div class="lbl">От Краснодара до ул. Чкалова, 73.</div></div>
+      <div class="box"><div class="num">100%</div><div class="lbl">Всё включено: посуда, шампуры, полотенца.</div></div>
+      <div class="box"><div class="num">24/7</div><div class="lbl">Охрана, видеонаблюдение и парковка.</div></div>
+    </div>
+
+    <h2>Локации для вашего отдыха</h2>
+    <div class="loc">
+      <h3>🏡 Два уютных гостевых дома</h3>
+      <p>Тёплые полы, отопление и кондиционеры — комфорт в любую погоду. У каждого дома своя личная зона отдыха.</p>
+      <span class="tag">До 4 гостей</span><span class="tag">Тёплые полы</span><span class="tag">Wi-Fi</span>
+    </div>
+    <div class="loc">
+      <h3>🔥 Баня на дровах и Купель-чан</h3>
+      <p>Жаркая парная прямо на берегу реки и горячий чан с панорамным видом на воду под открытым небом.</p>
+      <span class="tag">На дровах</span><span class="tag">Подогрев воды</span><span class="tag">Полотенца включены</span>
+    </div>
+    <div class="loc">
+      <h3>🎣 Пирс, мангал и сапборды</h3>
+      <p>Крытая мангальная зона с кухней, рыбалка с пирса в реке Кочеты, лодка с вёслами и сапборд.</p>
+      <span class="tag">Мангал и кухня</span><span class="tag">Рыбалка</span><span class="tag">Лодка и сап</span>
+    </div>
+
+    <h2 id="calc">Калькулятор отдыха</h2>
+    <div class="calc">
+      <p style="font-size:13px; margin-bottom:10px; font-weight:700;">1. Выберите формат:</p>
+      <div id="fmts">
+        <div class="opt active" data-p="10000" data-n="Дневной формат (1 дом)"><span>☀️ Дневной отдых</span><span>10 000 ₽</span></div>
+        <div class="opt" data-p="15000" data-n="Сутки (1 дом до 4 чел)"><span>🌙 Сутки (1 дом)</span><span>15 000 ₽</span></div>
+        <div class="opt" data-p="28000" data-n="Вся база (2 дома до 8 чел)"><span>👑 Вся база целиком</span><span>28 000 ₽</span></div>
+      </div>
+
+      <p style="font-size:13px; margin:16px 0 10px; font-weight:700;">2. Добавить опции:</p>
+      <div id="adds">
+        <div class="opt" data-p="5000" data-n="Баня на дровах"><span>🪵 Баня на дровах</span><span>+ 5 000 ₽</span></div>
+        <div class="opt" data-p="6000" data-n="Горячий чан"><span>🔥 Купель-чан</span><span>+ 6 000 ₽</span></div>
+        <div class="opt" data-p="1500" data-n="Сапборд и лодка"><span>🚣‍♀️ Сапборд / лодка</span><span>+ 1 500 ₽</span></div>
+      </div>
+
+      <div class="total">
+        <div style="font-size:11px; color:var(--muted);">ПРЕДВАРИТЕЛЬНЫЙ РАСЧЁТ</div>
+        <div class="price" id="sum">10 000 ₽</div>
+        <button class="btn" onclick="goWA()">Уточнить даты в WhatsApp</button>
+      </div>
+    </div>
+
+    <footer>
+      <p style="font-weight:700; color:var(--gold); margin-bottom:6px;">VIP БАЗА ОТДЫХА И РЫБАЛКИ</p>
+      <p>📍 ст. Старомышастовская, ул. Чкалова, 73</p>
+      <p style="margin-top:6px;">📞 +7 (918) 932-00-33</p>
+    </footer>
+  </div>
+
+  <script>
+    function toggleTheme() {
+      const h = document.documentElement;
+      const d = h.getAttribute('data-theme') === 'dark';
+      h.setAttribute('data-theme', d ? 'light' : 'dark');
+      document.getElementById('tBtn').textContent = d ? '🌙 Вечер' : '☀️ День';
+    }
+    function calc() {
+      let s = +document.querySelector('#fmts .active').dataset.p;
+      document.querySelectorAll('#adds .active').forEach(e => s += +e.dataset.p);
+      document.getElementById('sum').textContent = s.toLocaleString('ru-RU') + ' ₽';
+    }
+    document.querySelectorAll('#fmts .opt').forEach(el => el.onclick = () => {
+      document.querySelectorAll('#fmts .opt').forEach(x => x.classList.remove('active'));
+      el.classList.add('active'); calc();
+    });
+    document.querySelectorAll('#adds .opt').forEach(el => el.onclick = () => {
+      el.classList.toggle('active'); calc();
+    });
+    function goWA() {
+      const f = document.querySelector('#fmts .active').dataset.n;
+      const a = [...document.querySelectorAll('#adds .active')].map(x => x.dataset.n);
+      const t = `Здравствуйте! Хочу забронировать отдых на базе VIP Кочеты:%0A• Формат: ${f}%0A` +
+        (a.length ? `• Опции: ${a.join(', ')}%0A` : '') +
+        `• Расчёт: ${document.getElementById('sum').textContent}`;
+      window.open(`https://wa.me{t}`, '_blank');
+    }
+  </script>
+</body>
+</html>
