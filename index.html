@@ -1,196 +1,522 @@
 <!DOCTYPE html>
-<html lang="ru" data-theme="dark">
+<html lang="ru" class="scroll-smooth">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>VIP Кочеты — База отдыха и рыбалки</title>
-  <style>
-    :root {
-      --bg: #0c1310; --card: #15211c; --card2: #1d2d26;
-      --text: #f5f0e6; --muted: #9eb0a6; --gold: #e0a358;
-      --border: rgba(224,163,88,0.28);
-    }
-    [data-theme="light"] {
-      --bg: #f6f3ec; --card: #ffffff; --card2: #ece6d9;
-      --text: #16221c; --muted: #5a6b62; --gold: #b87324;
-      --border: rgba(22,34,28,0.14);
-    }
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-    body {
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      background: var(--bg); color: var(--text); line-height: 1.5;
-    }
-    .wrap { max-width: 960px; margin: 0 auto; padding: 0 16px; }
-    header {
-      position: sticky; top: 0; z-index: 99;
-      background: var(--card); border-bottom: 1px solid var(--border);
-      padding: 14px 0;
-    }
-    .nav { display: flex; justify-content: space-between; align-items: center; }
-    .logo { font-family: Georgia, serif; font-size: 20px; font-weight: 700; color: var(--gold); }
-    .btn-sm {
-      background: var(--card2); border: 1px solid var(--border); color: var(--text);
-      padding: 7px 14px; border-radius: 20px; font-size: 13px; font-weight: 600; cursor: pointer;
-    }
-    .hero {
-      margin-top: 20px; border-radius: 22px; overflow: hidden;
-      background: linear-gradient(145deg, #1b3328 0%, #3d2a14 55%, #111a16 100%);
-      border: 1px solid var(--border); padding: 28px 20px; color: #f5f0e6;
-      box-shadow: 0 18px 40px rgba(0,0,0,0.4);
-    }
-    .badge {
-      display: inline-block; padding: 5px 12px; border-radius: 20px;
-      background: rgba(0,0,0,0.4); border: 1px solid rgba(224,163,88,0.4);
-      color: #e0a358; font-size: 11px; font-weight: 700; margin-bottom: 14px;
-    }
-    h1 { font-family: Georgia, serif; font-size: 32px; line-height: 1.15; margin-bottom: 12px; }
-    h1 i { color: #e0a358; }
-    .hero p { font-size: 14px; color: #d5dfd9; margin-bottom: 22px; }
-    .btn {
-      display: block; width: 100%; text-align: center; padding: 15px;
-      border-radius: 12px; font-weight: 700; font-size: 15px; text-decoration: none;
-      background: linear-gradient(135deg, #e7ae66 0%, #c27d32 100%); color: #111; border: none; cursor: pointer;
-    }
-    .btn-sec {
-      display: block; width: 100%; text-align: center; padding: 14px; margin-top: 10px;
-      border-radius: 12px; font-weight: 600; font-size: 14px; text-decoration: none;
-      background: rgba(255,255,255,0.1); color: #fff; border: 1px solid rgba(255,255,255,0.2);
-    }
-    .grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; margin-top: 18px; }
-    .box {
-      background: var(--card); border: 1px solid var(--border);
-      border-radius: 16px; padding: 16px;
-    }
-    .num { font-family: Georgia, serif; font-size: 24px; font-weight: 700; color: var(--gold); }
-    .lbl { font-size: 12px; color: var(--muted); margin-top: 4px; }
-    h2 { font-family: Georgia, serif; font-size: 26px; margin: 32px 0 14px; }
-    .loc {
-      background: var(--card); border: 1px solid var(--border);
-      border-radius: 18px; padding: 18px; margin-bottom: 12px;
-    }
-    .loc h3 { font-family: Georgia, serif; font-size: 21px; margin-bottom: 6px; color: var(--gold); }
-    .loc p { font-size: 13px; color: var(--muted); margin-bottom: 10px; }
-    .tag {
-      display: inline-block; font-size: 11px; padding: 4px 10px; margin: 2px 4px 2px 0;
-      border-radius: 12px; background: var(--card2); color: var(--gold); border: 1px solid var(--border);
-    }
-    .calc {
-      background: var(--card); border: 1px solid var(--border);
-      border-radius: 20px; padding: 20px 16px;
-    }
-    .opt {
-      background: var(--bg); border: 1px solid var(--border); padding: 13px;
-      border-radius: 12px; margin-bottom: 8px; cursor: pointer;
-      display: flex; justify-content: space-between; font-size: 14px; font-weight: 600;
-    }
-    .opt.active { border-color: var(--gold); background: rgba(224,163,88,0.16); }
-    .opt span:last-child { color: var(--gold); }
-    .total {
-      text-align: center; padding: 16px; margin-top: 14px;
-      border-radius: 14px; border: 1px solid var(--gold); background: var(--bg);
-    }
-    .price { font-family: Georgia, serif; font-size: 36px; font-weight: 700; color: var(--gold); margin: 4px 0 12px; }
-    footer { text-align: center; padding: 34px 0 44px; color: var(--muted); font-size: 13px; }
-  </style>
-</head>
-<body>
-  <header>
-    <div class="wrap nav">
-      <div class="logo">VIP КОЧЕТЫ</div>
-      <button class="btn-sm" onclick="toggleTheme()" id="tBtn">☀️ День</button>
-    </div>
-  </header>
-
-  <div class="wrap">
-    <div class="hero">
-      <div class="badge">30 КМ ОТ КРАСНОДАРА • СТ. СТАРОМЫШАСТОВСКАЯ</div>
-      <h1>Ваш личный берег для <i>идеальной перезагрузки</i></h1>
-      <p>Закрытая территория всего на 2 гостевых дома. Жаркая баня на дровах, панорамный чан у воды, пирс для рыбалки и сервис уровня «всё включено».</p>
-      <a href="#calc" class="btn">Рассчитать стоимость отдыха</a>
-      <a href="https://t.me" target="_blank" class="btn-sec">Смотреть фото в Telegram</a>
-    </div>
-
-    <div class="grid">
-      <div class="box"><div class="num">2 дома</div><div class="lbl">До 4 гостей в каждом. Полная приватность.</div></div>
-      <div class="box"><div class="num">30 мин</div><div class="lbl">От Краснодара до ул. Чкалова, 73.</div></div>
-      <div class="box"><div class="num">100%</div><div class="lbl">Всё включено: посуда, шампуры, полотенца.</div></div>
-      <div class="box"><div class="num">24/7</div><div class="lbl">Охрана, видеонаблюдение и парковка.</div></div>
-    </div>
-
-    <h2>Локации для вашего отдыха</h2>
-    <div class="loc">
-      <h3>🏡 Два уютных гостевых дома</h3>
-      <p>Тёплые полы, отопление и кондиционеры — комфорт в любую погоду. У каждого дома своя личная зона отдыха.</p>
-      <span class="tag">До 4 гостей</span><span class="tag">Тёплые полы</span><span class="tag">Wi-Fi</span>
-    </div>
-    <div class="loc">
-      <h3>🔥 Баня на дровах и Купель-чан</h3>
-      <p>Жаркая парная прямо на берегу реки и горячий чан с панорамным видом на воду под открытым небом.</p>
-      <span class="tag">На дровах</span><span class="tag">Подогрев воды</span><span class="tag">Полотенца включены</span>
-    </div>
-    <div class="loc">
-      <h3>🎣 Пирс, мангал и сапборды</h3>
-      <p>Крытая мангальная зона с кухней, рыбалка с пирса в реке Кочеты, лодка с вёслами и сапборд.</p>
-      <span class="tag">Мангал и кухня</span><span class="tag">Рыбалка</span><span class="tag">Лодка и сап</span>
-    </div>
-
-    <h2 id="calc">Калькулятор отдыха</h2>
-    <div class="calc">
-      <p style="font-size:13px; margin-bottom:10px; font-weight:700;">1. Выберите формат:</p>
-      <div id="fmts">
-        <div class="opt active" data-p="10000" data-n="Дневной формат (1 дом)"><span>☀️ Дневной отдых</span><span>10 000 ₽</span></div>
-        <div class="opt" data-p="15000" data-n="Сутки (1 дом до 4 чел)"><span>🌙 Сутки (1 дом)</span><span>15 000 ₽</span></div>
-        <div class="opt" data-p="28000" data-n="Вся база (2 дома до 8 чел)"><span>👑 Вся база целиком</span><span>28 000 ₽</span></div>
-      </div>
-
-      <p style="font-size:13px; margin:16px 0 10px; font-weight:700;">2. Добавить опции:</p>
-      <div id="adds">
-        <div class="opt" data-p="5000" data-n="Баня на дровах"><span>🪵 Баня на дровах</span><span>+ 5 000 ₽</span></div>
-        <div class="opt" data-p="6000" data-n="Горячий чан"><span>🔥 Купель-чан</span><span>+ 6 000 ₽</span></div>
-        <div class="opt" data-p="1500" data-n="Сапборд и лодка"><span>🚣‍♀️ Сапборд / лодка</span><span>+ 1 500 ₽</span></div>
-      </div>
-
-      <div class="total">
-        <div style="font-size:11px; color:var(--muted);">ПРЕДВАРИТЕЛЬНЫЙ РАСЧЁТ</div>
-        <div class="price" id="sum">10 000 ₽</div>
-        <button class="btn" onclick="goWA()">Уточнить даты в WhatsApp</button>
-      </div>
-    </div>
-
-    <footer>
-      <p style="font-weight:700; color:var(--gold); margin-bottom:6px;">VIP БАЗА ОТДЫХА И РЫБАЛКИ</p>
-      <p>📍 ст. Старомышастовская, ул. Чкалова, 73</p>
-      <p style="margin-top:6px;">📞 +7 (918) 932-00-33</p>
-    </footer>
-  </div>
+  <title>КОЧЕТЫ. РЕЛАКС — Загородный отдых у реки | Старомышастовская</title>
+  
+  <link rel="preconnect" href="https://googleapis.com">
+  <link rel="preconnect" href="https://gstatic.com" crossorigin>
+  <link href="https://googleapis.com" rel="stylesheet">
+  
+  <script src="https://tailwindcss.com"></script>
+  <script src="https://unpkg.com"></script>
 
   <script>
-    function toggleTheme() {
-      const h = document.documentElement;
-      const d = h.getAttribute('data-theme') === 'dark';
-      h.setAttribute('data-theme', d ? 'light' : 'dark');
-      document.getElementById('tBtn').textContent = d ? '🌙 Вечер' : '☀️ День';
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            serif: ['"Cormorant Garamond"', 'serif'],
+            sans: ['"Manrope"', 'sans-serif'],
+          },
+          colors: {
+            sand: '#F7F5F0',
+            forest: '#1A221D',
+            gold: '#E5B869',
+            goldHover: '#D4A452',
+          }
+        }
+      }
     }
-    function calc() {
-      let s = +document.querySelector('#fmts .active').dataset.p;
-      document.querySelectorAll('#adds .active').forEach(e => s += +e.dataset.p);
-      document.getElementById('sum').textContent = s.toLocaleString('ru-RU') + ' ₽';
+  </script>
+
+  <style>
+    @keyframes float {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-6px); }
     }
-    document.querySelectorAll('#fmts .opt').forEach(el => el.onclick = () => {
-      document.querySelectorAll('#fmts .opt').forEach(x => x.classList.remove('active'));
-      el.classList.add('active'); calc();
-    });
-    document.querySelectorAll('#adds .opt').forEach(el => el.onclick = () => {
-      el.classList.toggle('active'); calc();
-    });
-    function goWA() {
-      const f = document.querySelector('#fmts .active').dataset.n;
-      const a = [...document.querySelectorAll('#adds .active')].map(x => x.dataset.n);
-      const t = `Здравствуйте! Хочу забронировать отдых на базе VIP Кочеты:%0A• Формат: ${f}%0A` +
-        (a.length ? `• Опции: ${a.join(', ')}%0A` : '') +
-        `• Расчёт: ${document.getElementById('sum').textContent}`;
-      window.open(`https://wa.me{t}`, '_blank');
+    .animate-float-slow {
+      animation: float 5s ease-in-out infinite;
+    }
+    .animate-float-delayed {
+      animation: float 6s ease-in-out 2s infinite;
+    }
+    .glass-pill {
+      background: rgba(255, 255, 255, 0.88);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid rgba(255, 255, 255, 0.6);
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.12);
+    }
+    .glass-bar {
+      background: rgba(255, 255, 255, 0.95);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.25);
+    }
+  </style>
+</head>
+<body class="bg-sand text-forest font-sans antialiased selection:bg-gold selection:text-forest">
+
+  <!-- ================= HERO SECTION ================= -->
+  <section class="relative min-h-screen w-full overflow-hidden flex flex-col justify-between p-4 md:p-8">
+    
+    <!-- Фоновое изображение -->
+    <div id="hero-bg" class="absolute inset-0 z-0 bg-cover bg-center transition-all duration-1000 scale-105"
+         style="background-image: url('https://unsplash.com');">
+    </div>
+    
+    <!-- Затемняющий градиент -->
+    <div id="hero-overlay" class="absolute inset-0 z-0 bg-gradient-to-b from-black/45 via-black/20 to-black/65 transition-all duration-700"></div>
+
+    <!-- ШАПКА САЙТА -->
+    <header class="relative z-20 max-w-7xl w-full mx-auto flex items-center justify-between py-2">
+      <a href="#" class="flex items-center gap-3 group">
+        <div class="w-10 h-10 rounded-full bg-white/15 backdrop-blur-md border border-white/30 flex items-center justify-center text-gold">
+          <i data-lucide="waves" class="w-5 h-5"></i>
+        </div>
+        <div class="text-white">
+          <span class="font-serif text-xl tracking-wider font-semibold block leading-none">КОЧЕТЫ</span>
+          <span class="text-[10px] uppercase tracking-[0.25em] text-white/80">Приватный отдых</span>
+        </div>
+      </a>
+
+      <nav class="hidden md:flex items-center gap-8 text-sm font-medium text-white/90">
+        <a href="#formats" class="hover:text-gold transition">Форматы отдыха</a>
+        <a href="#spa" class="hover:text-gold transition">Баня и Чан</a>
+        <a href="#calculator" class="hover:text-gold transition">Расчет стоимости</a>
+        <a href="#contacts" class="hover:text-gold transition">Контакты</a>
+      </nav>
+
+      <div class="flex items-center gap-3">
+        <button id="theme-toggle" onclick="toggleAtmosphere()" 
+                class="flex items-center gap-2 px-3.5 py-2 rounded-full bg-white/15 hover:bg-white/25 backdrop-blur-md border border-white/25 text-white text-xs font-medium transition cursor-pointer">
+          <i id="theme-icon" data-lucide="sun" class="w-4 h-4 text-gold"></i>
+          <span id="theme-text" class="hidden sm:inline">День у реки</span>
+        </button>
+
+        <a href="#calculator" 
+           class="bg-gold hover:bg-goldHover text-forest font-semibold text-sm px-5 py-2.5 rounded-full flex items-center gap-1.5 transition shadow-lg">
+          <span>Забронировать</span>
+          <i data-lucide="arrow-up-right" class="w-4 h-4"></i>
+        </a>
+      </div>
+    </header>
+
+    <!-- ЦЕНТРАЛЬНЫЙ КОНТЕНТ + ПЛАВАЮЩИЕ ПИЛЮЛИ -->
+    <div class="relative z-10 max-w-7xl w-full mx-auto my-auto py-12 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+      
+      <div class="lg:col-span-7 text-white">
+        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/15 backdrop-blur-md border border-white/20 text-xs tracking-wide mb-6">
+          <span class="w-2 h-2 rounded-full bg-gold animate-pulse"></span>
+          <span>30 км от Краснодара • ст. Старомышастовская</span>
+        </div>
+
+        <h1 class="font-serif text-5xl sm:text-6xl md:text-7xl leading-[1.05] font-medium tracking-tight mb-6">
+          Ваш идеальный <br/>
+          <span class="text-gold italic">тихий побег</span> к реке
+        </h1>
+
+        <p class="text-base sm:text-lg text-white/90 max-w-xl font-light leading-relaxed mb-8">
+          Два уютных дома на берегу реки Кочеты, жаркая баня на дровах, парящий чан с видом на воду и собственный пирс. Перезагрузка от городской суеты в формате «всё включено».
+        </p>
+
+        <div class="flex flex-wrap items-center gap-4">
+          <a href="#formats" class="px-6 py-3 rounded-full bg-white text-forest font-semibold text-sm hover:bg-sand transition">
+            Смотреть дома и условия
+          </a>
+          <a href="https://t.me" target="_blank" class="flex items-center gap-2.5 text-white/90 hover:text-gold text-sm font-medium transition group">
+            <span class="w-10 h-10 rounded-full bg-white/15 backdrop-blur-md flex items-center justify-center group-hover:scale-110 transition">
+              <i data-lucide="play" class="w-4 h-4 fill-current"></i>
+            </span>
+            <span>Живые обзоры в Telegram</span>
+          </a>
+        </div>
+      </div>
+
+      <!-- Плавающие теги справа -->
+      <div class="lg:col-span-5 relative h-64 sm:h-80 hidden sm:block">
+        <div class="glass-pill animate-float-slow absolute top-4 right-8 px-4 py-2.5 rounded-full flex items-center gap-2.5 text-forest text-sm font-medium">
+          <i data-lucide="flame" class="w-4 h-4 text-amber-600"></i>
+          <span>Купель-чан с подогревом</span>
+        </div>
+
+        <div class="glass-pill animate-float-delayed absolute top-28 left-4 px-4 py-2.5 rounded-full flex items-center gap-2.5 text-forest text-sm font-medium">
+          <i data-lucide="trees" class="w-4 h-4 text-emerald-700"></i>
+          <span>Баня прямо на берегу</span>
+        </div>
+
+        <div class="glass-pill animate-float-slow absolute bottom-16 right-4 px-4 py-2.5 rounded-full flex items-center gap-2.5 text-forest text-sm font-medium">
+          <i data-lucide="anchor" class="w-4 h-4 text-sky-700"></i>
+          <span>Пирс, лодка и сапборд</span>
+        </div>
+
+        <div class="glass-pill animate-float-delayed absolute bottom-2 left-12 px-4 py-2.5 rounded-full flex items-center gap-2.5 text-forest text-sm font-medium">
+          <i data-lucide="shield-check" class="w-4 h-4 text-emerald-700"></i>
+          <span>Охраняемая территория и Wi-Fi</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- НИЖНЯЯ ЗОНА HERO -->
+    <div class="relative z-20 max-w-7xl w-full mx-auto space-y-6">
+      
+      <div class="flex items-end justify-between">
+        <!-- Круглый виджет карты -->
+        <a href="https://yandex.ru" target="_blank"
+           class="group flex items-center gap-3 bg-white/95 backdrop-blur-md p-2 pr-5 rounded-full shadow-xl hover:scale-105 transition">
+          <div class="w-14 h-14 rounded-full bg-[#E8EFEA] border-2 border-gold flex items-center justify-center relative overflow-hidden">
+            <div class="absolute inset-0 opacity-30 bg-[radial-gradient(#1A221D_1px,transparent_1px)] [background-size:8px_8px]"></div>
+            <i data-lucide="map-pin" class="w-6 h-6 text-forest relative z-10 group-hover:text-amber-600 transition"></i>
+          </div>
+          <div>
+            <span class="text-[10px] uppercase tracking-wider text-gray-500 block font-semibold">Локация базы</span>
+            <span class="text-xs sm:text-sm font-bold text-forest block">ст. Старомышастовская</span>
+            <span class="text-[11px] text-emerald-700 font-medium">ул. Чкалова, 73 ↗</span>
+          </div>
+        </a>
+
+        <!-- Рейтинг гостей -->
+        <div class="hidden sm:block text-right text-white">
+          <span class="text-[10px] uppercase tracking-[0.2em] text-white/75 block">Выбор гостей</span>
+          <div class="font-serif text-4xl font-semibold leading-none my-1">5.0</div>
+          <div class="flex items-center justify-end gap-1 text-gold text-xs">
+            ★★★★★ <span class="text-white/80 ml-1">До 8 гостей</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Нижняя панель быстрого бронирования -->
+      <div class="glass-bar rounded-3xl lg:rounded-full p-3 sm:p-4 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 items-center">
+        
+        <div class="px-4 py-1 border-b sm:border-b-0 sm:border-r border-gray-200">
+          <label class="text-[11px] uppercase tracking-wider text-gray-400 font-semibold flex items-center gap-1.5">
+            <i data-lucide="home" class="w-3.5 h-3.5 text-gold"></i> Размещение
+          </label>
+          <select id="hero-house" class="w-full bg-transparent font-semibold text-sm text-forest focus:outline-none mt-1 cursor-pointer">
+            <option value="Дом №1 (до 4 гостей)">Дом №1 (до 4 гостей)</option>
+            <option value="Дом №2 (до 4 гостей)">Дом №2 (до 4 гостей)</option>
+            <option value="Вся база целиком (до 8 гостей)">Вся база целиком (до 8 чел.)</option>
+          </select>
+        </div>
+
+        <div class="px-4 py-1 border-b sm:border-b-0 lg:border-r border-gray-200">
+          <label class="text-[11px] uppercase tracking-wider text-gray-400 font-semibold flex items-center gap-1.5">
+            <i data-lucide="sun" class="w-3.5 h-3.5 text-gold"></i> Формат
+          </label>
+          <select id="hero-format" class="w-full bg-transparent font-semibold text-sm text-forest focus:outline-none mt-1 cursor-pointer">
+            <option value="Дневной релакс (без ночевки)">Дневной релакс</option>
+            <option value="Отдых с ночевкой">Отдых с ночевкой</option>
+            <option value="Баня + Чан на вечер">Баня + Чан на вечер</option>
+          </select>
+        </div>
+
+        <div class="px-4 py-1">
+          <label class="text-[11px] uppercase tracking-wider text-gray-400 font-semibold flex items-center gap-1.5">
+            <i data-lucide="calendar" class="w-3.5 h-3.5 text-gold"></i> Дата отдыха
+          </label>
+          <input type="date" id="hero-date" class="w-full bg-transparent font-semibold text-sm text-forest focus:outline-none mt-1 cursor-pointer" />
+        </div>
+
+        <button onclick="quickBookFromHero()" 
+                class="w-full h-full bg-gold hover:bg-goldHover text-forest font-bold text-sm py-4 px-6 rounded-2xl lg:rounded-full flex items-center justify-center gap-2 transition shadow-md cursor-pointer">
+          <span>Проверить дату</span>
+          <i data-lucide="arrow-up-right" class="w-4 h-4"></i>
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= ФОРМАТЫ ОТДЫХА ================= -->
+  <section id="formats" class="py-20 px-4 md:px-8 max-w-7xl mx-auto">
+    <div class="flex flex-col md:flex-row md:items-end justify-between mb-12 gap-6">
+      <div>
+        <span class="text-xs uppercase tracking-[0.2em] text-amber-700 font-bold">Продуманный комфорт</span>
+        <h2 class="font-serif text-4xl sm:text-5xl font-medium mt-2">Два дома с личными зонами</h2>
+      </div>
+      <p class="text-gray-600 max-w-md text-sm leading-relaxed">
+        Каждый дом рассчитан на компанию до 4 человек. Вы можете арендовать один дом для семейного уикенда или забронировать всю территорию целиком для компании до 8 гостей.
+      </p>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+      <div class="bg-white rounded-3xl overflow-hidden shadow-sm border border-gray-100 group">
+        <div class="h-72 overflow-hidden relative">
+          <img src="https://unsplash.com" 
+               alt="Дневной отдых у реки" 
+               class="w-full h-full object-cover group-hover:scale-105 transition duration-700">
+          <span class="absolute top-4 left-4 bg-white/90 backdrop-blur-md px-3.5 py-1.5 rounded-full text-xs font-bold text-forest">
+            ☀️ Популярный формат
+          </span>
+        </div>
+        <div class="p-8">
+          <h3 class="font-serif text-3xl font-semibold mb-3">Дневная перезагрузка</h3>
+          <p class="text-gray-600 text-sm leading-relaxed mb-6">
+            Идеально, чтобы вырваться из Краснодара на один день: устроить пикник в беседке с мангалом, покататься на сапборде, порыбачить с пирса и попариться в бане.
+          </p>
+          <ul class="space-y-2.5 text-sm text-forest mb-8">
+            <li class="flex items-center gap-2.5"><i data-lucide="check" class="w-4 h-4 text-amber-600"></i> Личная зона отдыха и крытая беседка</li>
+            <li class="flex items-center gap-2.5"><i data-lucide="check" class="w-4 h-4 text-amber-600"></i> Посуда, шампуры и всё для барбекю включено</li>
+            <li class="flex items-center gap-2.5"><i data-lucide="check" class="w-4 h-4 text-amber-600"></i> Доступ к пирсу, лодке и сапборду</li>
+          </ul>
+          <a href="#calculator" class="inline-flex items-center gap-2 text-sm font-bold text-forest border-b-2 border-gold pb-1 hover:text-amber-700 transition">
+            Рассчитать дневной отдых <i data-lucide="arrow-right" class="w-4 h-4"></i>
+          </a>
+        </div>
+      </div>
+
+      <div class="bg-white rounded-3xl overflow-hidden shadow-sm border border-gray-100 group">
+        <div class="h-72 overflow-hidden relative">
+          <img src="https://unsplash.com" 
+               alt="Уютные дома у воды" 
+               class="w-full h-full object-cover group-hover:scale-105 transition duration-700">
+          <span class="absolute top-4 left-4 bg-forest text-gold px-3.5 py-1.5 rounded-full text-xs font-bold">
+            ✨ До 8 гостей (2 дома)
+          </span>
+        </div>
+        <div class="p-8">
+          <h3 class="font-serif text-3xl font-semibold mb-3">Уикенд в уютных домах</h3>
+          <p class="text-gray-600 text-sm leading-relaxed mb-6">
+            Проснитесь под пение птиц у воды. В домах комфортно в любую погоду: зимой согреют тёплые полы и отопление, а летом — современные кондиционеры.
+          </p>
+          <ul class="space-y-2.5 text-sm text-forest mb-8">
+            <li class="flex items-center gap-2.5"><i data-lucide="check" class="w-4 h-4 text-amber-600"></i> Свежее постельное белье и полотенца</li>
+            <li class="flex items-center gap-2.5"><i data-lucide="check" class="w-4 h-4 text-amber-600"></i> Тёплые полы, сплит-системы и быстрый Wi-Fi</li>
+            <li class="flex items-center gap-2.5"><i data-lucide="check" class="w-4 h-4 text-amber-600"></i> Закрытая парковка под видеонаблюдением</li>
+          </ul>
+          <a href="#calculator" class="inline-flex items-center gap-2 text-sm font-bold text-forest border-b-2 border-gold pb-1 hover:text-amber-700 transition">
+            Забронировать дом или всю базу <i data-lucide="arrow-right" class="w-4 h-4"></i>
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+  <!-- ================= БАНЯ, ЧАН И РЕКА ================= -->
+  <section id="spa" class="py-20 bg-forest text-white px-4 md:px-8">
+    <div class="max-w-7xl mx-auto">
+      <div class="text-center max-w-2xl mx-auto mb-16">
+        <span class="text-xs uppercase tracking-[0.25em] text-gold font-semibold">Атмосфера и релакс</span>
+        <h2 class="font-serif text-4xl sm:text-5xl font-medium mt-3 mb-4">Жаркая баня и купель прямо у воды</h2>
+        <p class="text-white/75 text-sm leading-relaxed">
+          Главное удовольствие нашей базы — контраст горячего пара и прохлады реки Кочеты в двух шагах.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+        <div class="bg-white/5 border border-white/10 rounded-3xl p-8 hover:bg-white/10 transition">
+          <div class="w-12 h-12 rounded-2xl bg-gold/20 text-gold flex items-center justify-center mb-6">
+            <i data-lucide="flame" class="w-6 h-6"></i>
+          </div>
+          <h3 class="font-serif text-2xl font-semibold mb-3">Купель-чан с видом на реку</h3>
+          <p class="text-white/70 text-sm leading-relaxed">
+            Тёплая вода под открытым небом с панорамным видом на гладь реки Кочеты. Особенно волшебно вечером под звёздами.
+          </p>
+        </div>
+
+        <div class="bg-white/5 border border-white/10 rounded-3xl p-8 hover:bg-white/10 transition">
+          <div class="w-12 h-12 rounded-2xl bg-gold/20 text-gold flex items-center justify-center mb-6">
+            <i data-lucide="thermometer-sun" class="w-6 h-6"></i>
+          </div>
+          <h3 class="font-serif text-2xl font-semibold mb-3">Баня на дровах у берега</h3>
+          <p class="text-white/70 text-sm leading-relaxed">
+            Настоящий мягкий пар на дровах. Расположена прямо на берегу — после парной можно сразу выйти на свежий речной воздух.
+          </p>
+        </div>
+
+        <div class="bg-white/5 border border-white/10 rounded-3xl p-8 hover:bg-white/10 transition">
+          <div class="w-12 h-12 rounded-2xl bg-gold/20 text-gold flex items-center justify-center mb-6">
+            <i data-lucide="compass" class="w-6 h-6"></i>
+          </div>
+          <h3 class="font-serif text-2xl font-semibold mb-3">Пирс, рыбалка, сап и лодка</h3>
+          <p class="text-white/70 text-sm leading-relaxed">
+            Вся река в вашем распоряжении! Берите удочки для спокойной рыбалки с пирса или отправляйтесь на прогулку на лодке и сапборде.
+          </p>
+        </div>
+      </div>
+
+      <div class="mt-12 bg-white/5 border border-white/10 rounded-3xl p-6 sm:p-8 flex flex-wrap items-center justify-between gap-6">
+        <div class="flex items-center gap-4">
+          <div class="w-12 h-12 rounded-full bg-gold text-forest flex items-center justify-center shrink-0">
+            <i data-lucide="sparkles" class="w-6 h-6"></i>
+          </div>
+          <div>
+            <h4 class="font-serif text-2xl font-semibold">Мы уже обо всём позаботились</h4>
+            <p class="text-white/70 text-xs sm:text-sm">Посуда • Шампуры • Полотенца • Постельное • Ухоженный газон • Охрана 24/7 • Wi-Fi</p>
+          </div>
+        </div>
+        <a href="#calculator" class="px-6 py-3 rounded-full bg-gold hover:bg-goldHover text-forest font-bold text-sm transition">
+          Собрать свой отдых
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= КОНСТРУКТОР ОТДЫХА ================= -->
+  <section id="calculator" class="py-20 px-4 md:px-8 max-w-5xl mx-auto">
+    <div class="bg-white rounded-[2rem] p-6 sm:p-12 shadow-xl border border-gray-100">
+      <div class="text-center max-w-xl mx-auto mb-10">
+        <span class="text-xs uppercase tracking-[0.2em] text-amber-700 font-bold">Быстрая бронь без звонков</span>
+        <h2 class="font-serif text-4xl font-medium mt-2">Соберите ваш идеальный отдых</h2>
+        <p class="text-gray-500 text-sm mt-2">Отметьте пожелания — мы сформируем готовую заявку и сразу отправим в удобный мессенджер хозяйке базы.</p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-8">
+        <div>
+          <label class="block text-xs font-bold uppercase tracking-wider text-gray-500 mb-2">1. Выберите размещение</label>
+          <select id="calc-house" class="w-full p-3.5 rounded-xl bg-sand border border-gray-200 font-medium text-sm focus:outline-none focus:border-gold">
+            <option value="Один дом (до 4 гостей)">Один уютный дом (до 4 гостей)</option>
+            <option value="Вся база — два дома (до 8 гостей)">Вся база целиком — 2 дома (до 8 гостей)</option>
+          </select>
+        </div>
+
+        <div>
+          <label class="block text-xs font-bold uppercase tracking-wider text-gray-500 mb-2">2. Формат и дата</label>
+          <div class="grid grid-cols-2 gap-3">
+            <select id="calc-format" class="w-full p-3.5 rounded-xl bg-sand border border-gray-200 font-medium text-sm focus:outline-none focus:border-gold">
+              <option value="Дневной отдых">Дневной отдых</option>
+              <option value="С ночевкой">С ночевкой</option>
+            </select>
+            <input type="date" id="calc-date" class="w-full p-3.5 rounded-xl bg-sand border border-gray-200 font-medium text-sm focus:outline-none focus:border-gold">
+          </div>
+        </div>
+      </div>
+
+      <div class="mb-8">
+        <label class="block text-xs font-bold uppercase tracking-wider text-gray-500 mb-3">3. Что добавить к отдыху?</label>
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+          <label class="flex items-center gap-3 p-3.5 rounded-xl border border-gray-200 cursor-pointer hover:bg-sand transition">
+            <input type="checkbox" value="Баня на дровах" class="calc-extra w-4 h-4 accent-amber-600" checked>
+            <span class="text-sm font-medium">🪵 Баня на дровах</span>
+          </label>
+          <label class="flex items-center gap-3 p-3.5 rounded-xl border border-gray-200 cursor-pointer hover:bg-sand transition">
+            <input type="checkbox" value="Купель-чан с подогревом" class="calc-extra w-4 h-4 accent-amber-600" checked>
+            <span class="text-sm font-medium">🔥 Купель-чан</span>
+          </label>
+          <label class="flex items-center gap-3 p-3.5 rounded-xl border border-gray-200 cursor-pointer hover:bg-sand transition">
+            <input type="checkbox" value="Лодка / Сапборд / Рыбалка" class="calc-extra w-4 h-4 accent-amber-600">
+            <span class="text-sm font-medium">🚣‍♀️ Лодка и сапборд</span>
+          </label>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+        <button onclick="sendBooking('whatsapp')" 
+                class="py-4 px-6 rounded-2xl bg-[#25D366] hover:bg-[#20bd5a] text-white font-bold text-sm flex items-center justify-center gap-2.5 transition shadow-md cursor-pointer">
+          <i data-lucide="message-circle" class="w-5 h-5"></i>
+          <span>Отправить заявку в WhatsApp</span>
+        </button>
+
+        <button onclick="sendBooking('telegram')" 
+                class="py-4 px-6 rounded-2xl bg-[#229ED9] hover:bg-[#1d8cc2] text-white font-bold text-sm flex items-center justify-center gap-2.5 transition shadow-md cursor-pointer">
+          <i data-lucide="send" class="w-5 h-5"></i>
+          <span>Узнать стоимость в Telegram</span>
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= КОНТАКТЫ И ФУТЕР ================= -->
+  <footer id="contacts" class="bg-forest text-white pt-16 pb-10 px-4 md:px-8 border-t border-white/10">
+    <div class="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-3 gap-10 pb-12 border-b border-white/10">
+      <div>
+        <span class="font-serif text-2xl tracking-wider font-semibold text-gold block mb-3">КОЧЕТЫ. РЕЛАКС</span>
+        <p class="text-white/70 text-sm leading-relaxed">
+          Уютный загородный отдых на берегу реки Кочеты в 30 км от Краснодара. Бронируйте заранее на выходные и праздники!
+        </p>
+      </div>
+
+      <div>
+        <h4 class="text-xs uppercase tracking-widest text-white/50 font-bold mb-4">Адрес и связь</h4>
+        <ul class="space-y-3 text-sm">
+          <li class="flex items-start gap-2.5">
+            <i data-lucide="map-pin" class="w-4 h-4 text-gold shrink-0 mt-1"></i>
+            <span>ст. Старомышастовская, ул. Чкалова, 73</span>
+          </li>
+          <li class="flex items-center gap-2.5">
+            <i data-lucide="phone" class="w-4 h-4 text-gold shrink-0"></i>
+            <a href="tel:+79189320033" class="hover:text-gold font-semibold text-base">+7 (918) 932-00-33</a>
+          </li>
+        </ul>
+      </div>
+
+      <div>
+        <h4 class="text-xs uppercase tracking-widest text-white/50 font-bold mb-4">Наши сообщества</h4>
+        <div class="flex flex-wrap gap-3">
+          <a href="https://t.me" target="_blank" class="px-4 py-2 rounded-full bg-white/10 hover:bg-gold hover:text-forest text-xs font-semibold transition">
+            Telegram-канал
+          </a>
+          <a href="https://whatsapp.com" target="_blank" class="px-4 py-2 rounded-full bg-white/10 hover:bg-gold hover:text-forest text-xs font-semibold transition">
+            Чат WhatsApp
+          </a>
+          <a href="https://max.ru" target="_blank" class="px-4 py-2 rounded-full bg-white/10 hover:bg-gold hover:text-forest text-xs font-semibold transition">
+            Канал в MAX
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <div class="max-w-7xl mx-auto pt-8 flex flex-col sm:flex-row items-center justify-between text-xs text-white/50 gap-4">
+      <span>© 2025 База отдыха у реки Кочеты. Все права защищены.</span>
+      <span>Охраняемая территория • Парковка • Wi-Fi</span>
+    </div>
+  </footer>
+
+  <!-- ================= СКРИПТЫ ИНТЕРАКТИВА ================= -->
+  <script>
+    lucide.createIcons();
+    const today = new Date().toISOString().split('T')[0];
+    document.getElementById('hero-date').value = today;
+    document.getElementById('calc-date').value = today;
+
+    let isEvening = false;
+    function toggleAtmosphere() {
+      isEvening = !isEvening;
+      const bg = document.getElementById('hero-bg');
+      const overlay = document.getElementById('hero-overlay');
+      const text = document.getElementById('theme-text');
+      const icon = document.getElementById('theme-icon');
+
+      if (isEvening) {
+        bg.style.backgroundImage = "url('https://unsplash.com')";
+        overlay.className = "absolute inset-0 z-0 bg-gradient-to-b from-black/60 via-black/35 to-black/80 transition-all duration-700";
+        text.textContent = "Вечер у чана";
+        icon.setAttribute('data-lucide', 'moon');
+      } else {
+        bg.style.backgroundImage = "url('https://unsplash.com')";
+        overlay.className = "absolute inset-0 z-0 bg-gradient-to-b from-black/45 via-black/20 to-black/65 transition-all duration-700";
+        text.textContent = "День у реки";
+        icon.setAttribute('data-lucide', 'sun');
+      }
+      lucide.createIcons();
+    }
+
+    function quickBookFromHero() {
+      const house = document.getElementById('hero-house').value;
+      const format = document.getElementById('hero-format').value;
+      const date = document.getElementById('hero-date').value || 'ближайшие выходные';
+
+      const message = `Здравствуйте! Хотим забронировать отдых на реке Кочеты:\n• Размещение: ${house}\n• Формат: ${format}\n• Дата: ${date}\nПодскажите, пожалуйста, свободно ли?`;
+      window.open(`https://wa.me{encodeURIComponent(message)}`, '_blank');
+    }
+
+    function sendBooking(messenger) {
+      const house = document.getElementById('calc-house').value;
+      const format = document.getElementById('calc-format').value;
+      const date = document.getElementById('calc-date').value || 'не выбрана';
+      
+      const extras = Array.from(document.querySelectorAll('.calc-extra:checked')).map(el => el.value);
+      const extrasText = extras.length > 0 ? extras.join(', ') : 'без доп. услуг';
+
+      const message = `Здравствуйте! Расскажите, пожалуйста, по стоимости и свободным датам:\n🏡 Размещение: ${house}\n☀️ Формат: ${format}\n📅 Дата: ${date}\n✨ Дополнительно: ${extrasText}`;
+
+      if (messenger === 'whatsapp') {
+        window.open(`https://wa.me{encodeURIComponent(message)}`, '_blank');
+      } else {
+        window.open(`https://t.me{encodeURIComponent(message)}`, '_blank');
+      }
     }
   </script>
 </body>
 </html>
+
