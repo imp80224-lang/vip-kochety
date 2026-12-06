@@ -2,97 +2,86 @@
 <html lang="ru" data-theme="dark">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>VIP Кочеты — Приватная база отдыха и рыбалки</title>
-  <link rel="preconnect" href="https://googleapis.com">
-  <link rel="preconnect" href="https://gstatic.com" crossorigin>
-  <link href="https://googleapis.com" rel="stylesheet">
   <style>
     :root {
-      --bg: #0b110e;
-      --surface: #131d18;
-      --surface-light: #1a2821;
+      --bg: #0c1310;
+      --surface: #141f1a;
+      --surface-light: #1c2b24;
       --text: #f5f0e6;
-      --text-muted: #9eb0a6;
-      --gold: #dfa155;
-      --gold-grad: linear-gradient(135deg, #e5aa62 0%, #c48035 100%);
-      --border: rgba(223, 161, 85, 0.25);
-      --glow: rgba(223, 161, 85, 0.14);
+      --text-muted: #a3b5ab;
+      --gold: #e0a358;
+      --gold-grad: linear-gradient(135deg, #e7ae66 0%, #c27d32 100%);
+      --border: rgba(224, 163, 88, 0.28);
     }
 
     [data-theme="light"] {
-      --bg: #f7f4ed;
+      --bg: #f6f3ec;
       --surface: #ffffff;
-      --surface-light: #efeae0;
+      --surface-light: #ede8dd;
       --text: #16221c;
-      --text-muted: #5b6b62;
-      --gold: #b87324;
+      --text-muted: #55665d;
+      --gold: #b57022;
       --gold-grad: linear-gradient(135deg, #c98232 0%, #9c5b14 100%);
-      --border: rgba(22, 34, 28, 0.12);
-      --glow: rgba(184, 115, 36, 0.08);
+      --border: rgba(22, 34, 28, 0.14);
     }
 
     * {
       box-sizing: border-box;
       margin: 0;
       padding: 0;
-      -webkit-tap-highlight-color: transparent;
     }
 
-    html, body {
-      overflow-x: hidden;
-      width: 100%;
-      font-family: 'Manrope', sans-serif;
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
       background-color: var(--bg);
       color: var(--text);
-      line-height: 1.55;
-      transition: background 0.35s ease, color 0.35s ease;
+      line-height: 1.5;
+      overflow-x: hidden;
     }
 
     h1, h2, h3, .serif {
-      font-family: 'Cormorant Garamond', serif;
+      font-family: Georgia, "Times New Roman", serif;
       font-weight: 700;
-      line-height: 1.1;
+      line-height: 1.15;
     }
 
     .container {
       width: 100%;
-      max-width: 1120px;
+      max-width: 1080px;
       margin: 0 auto;
-      padding: 0 18px;
+      padding: 0 16px;
     }
 
-    /* Аккуратная фиксированная шапка */
+    /* Шапка */
     header {
       position: fixed;
       top: 0;
       left: 0;
       width: 100%;
-      z-index: 1000;
-      background: rgba(11, 17, 14, 0.85);
-      backdrop-filter: blur(14px);
+      z-index: 999;
+      background: rgba(12, 19, 16, 0.92);
       border-bottom: 1px solid var(--border);
     }
 
     [data-theme="light"] header {
-      background: rgba(247, 244, 237, 0.88);
+      background: rgba(246, 243, 236, 0.94);
     }
 
     .nav-bar {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      height: 64px;
-      gap: 8px;
+      height: 62px;
     }
 
     .brand {
-      font-family: 'Cormorant Garamond', serif;
-      font-size: 20px;
+      font-family: Georgia, serif;
+      font-size: 19px;
       font-weight: 700;
-      letter-spacing: 0.5px;
       color: var(--gold);
-      white-space: nowrap;
+      letter-spacing: 0.5px;
     }
 
     .nav-actions {
@@ -110,10 +99,6 @@
       font-size: 12px;
       font-weight: 600;
       cursor: pointer;
-      display: flex;
-      align-items: center;
-      gap: 5px;
-      white-space: nowrap;
     }
 
     .btn-sm {
@@ -124,7 +109,6 @@
       padding: 8px 14px;
       border-radius: 20px;
       text-decoration: none;
-      white-space: nowrap;
     }
 
     [data-theme="light"] .btn-sm,
@@ -132,26 +116,24 @@
       color: #fff;
     }
 
-    /* Первый экран с гарантированной загрузкой фото и золотым свечением */
+    /* Первый экран */
     .hero {
-      padding: 88px 0 40px;
-      position: relative;
-      background: radial-gradient(circle at 50% 20%, var(--glow) 0%, transparent 65%);
+      padding: 82px 0 30px;
     }
 
     .hero-card {
-      position: relative;
-      border-radius: 24px;
+      border-radius: 22px;
       overflow: hidden;
       border: 1px solid var(--border);
-      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55);
       background: var(--surface);
+      box-shadow: 0 18px 45px rgba(0, 0, 0, 0.45);
     }
 
     .hero-visual {
       position: relative;
-      height: 360px;
+      height: 310px;
       width: 100%;
+      background: linear-gradient(135deg, #1d352a 0%, #3a2b18 50%, #101a15 100%);
     }
 
     .hero-visual img {
@@ -165,7 +147,7 @@
       content: '';
       position: absolute;
       inset: 0;
-      background: linear-gradient(180deg, rgba(11,17,14,0.15) 0%, rgba(11,17,14,0.95) 100%);
+      background: linear-gradient(180deg, rgba(12,19,16,0.1) 0%, rgba(12,19,16,0.96) 100%);
     }
 
     [data-theme="light"] .hero-visual::after {
@@ -174,32 +156,28 @@
 
     .hero-tag {
       position: absolute;
-      top: 16px;
-      left: 16px;
+      top: 14px;
+      left: 14px;
       z-index: 2;
-      background: rgba(11, 17, 14, 0.75);
-      backdrop-filter: blur(8px);
+      background: rgba(12, 19, 16, 0.8);
       border: 1px solid var(--border);
       color: var(--gold);
       font-size: 11px;
       font-weight: 600;
-      letter-spacing: 1px;
-      text-transform: uppercase;
       padding: 6px 12px;
-      border-radius: 30px;
+      border-radius: 20px;
     }
 
     .hero-content {
       position: relative;
       z-index: 2;
-      padding: 0 22px 28px;
-      margin-top: -85px;
+      padding: 0 20px 26px;
+      margin-top: -65px;
     }
 
     .hero-content h1 {
-      font-size: clamp(32px, 7.5vw, 54px);
-      margin-bottom: 14px;
-      word-wrap: break-word;
+      font-size: 30px;
+      margin-bottom: 12px;
     }
 
     .hero-content h1 span {
@@ -208,10 +186,9 @@
     }
 
     .hero-content p {
-      font-size: 15px;
+      font-size: 14px;
       color: var(--text-muted);
-      margin-bottom: 24px;
-      max-width: 600px;
+      margin-bottom: 22px;
     }
 
     .btn-group {
@@ -220,165 +197,151 @@
       gap: 10px;
     }
 
-    @media (min-width: 600px) {
-      .btn-group {
-        flex-direction: row;
-      }
-      .hero-visual {
-        height: 460px;
-      }
-      .hero-content {
-        padding: 0 40px 40px;
-        margin-top: -110px;
-      }
+    @media (min-width: 640px) {
+      .hero-visual { height: 420px; }
+      .hero-content { padding: 0 36px 36px; margin-top: -90px; }
+      .hero-content h1 { font-size: 46px; }
+      .btn-group { flex-direction: row; }
     }
 
     .btn-primary {
       display: flex;
       align-items: center;
       justify-content: center;
-      gap: 8px;
       background: var(--gold-grad);
       color: #111;
       font-weight: 700;
       font-size: 15px;
-      padding: 15px 26px;
+      padding: 15px 24px;
       border-radius: 12px;
       text-decoration: none;
       border: none;
       cursor: pointer;
-      box-shadow: 0 8px 25px rgba(223, 161, 85, 0.3);
     }
 
     .btn-secondary {
       display: flex;
       align-items: center;
       justify-content: center;
-      gap: 8px;
       background: var(--surface-light);
       border: 1px solid var(--border);
       color: var(--text);
       font-weight: 600;
       font-size: 15px;
-      padding: 14px 26px;
+      padding: 14px 24px;
       border-radius: 12px;
       text-decoration: none;
     }
 
-    /* Цифры и преимущества (сетка 2x2 на телефоне) */
+    /* Преимущества */
     .stats-grid {
       display: grid;
       grid-template-columns: repeat(2, 1fr);
-      gap: 12px;
-      margin-top: 20px;
+      gap: 10px;
+      margin-top: 16px;
     }
 
     @media (min-width: 768px) {
-      .stats-grid {
-        grid-template-columns: repeat(4, 1fr);
-        gap: 18px;
-      }
+      .stats-grid { grid-template-columns: repeat(4, 1fr); gap: 16px; }
     }
 
     .stat-item {
       background: var(--surface);
       border: 1px solid var(--border);
-      border-radius: 18px;
-      padding: 18px 16px;
+      border-radius: 16px;
+      padding: 16px;
     }
 
     .stat-num {
-      font-family: 'Cormorant Garamond', serif;
-      font-size: 28px;
+      font-family: Georgia, serif;
+      font-size: 24px;
       font-weight: 700;
       color: var(--gold);
       margin-bottom: 4px;
     }
 
     .stat-label {
-      font-size: 13px;
+      font-size: 12px;
       color: var(--text-muted);
-      line-height: 1.35;
     }
 
-    /* Заголовки секций */
+    /* Секции */
     section {
-      padding: 50px 0;
-    }
-
-    .sec-head {
-      margin-bottom: 26px;
+      padding: 40px 0;
     }
 
     .sec-sub {
       color: var(--gold);
-      font-size: 12px;
+      font-size: 11px;
       text-transform: uppercase;
       letter-spacing: 1.5px;
       font-weight: 700;
       margin-bottom: 6px;
     }
 
-    .sec-head h2 {
-      font-size: clamp(28px, 6vw, 44px);
+    .sec-head {
+      margin-bottom: 22px;
     }
 
-    /* Горизонтальная галерея локаций (свайп на мобильном) */
-    .cards-scroll {
+    .sec-head h2 {
+      font-size: 28px;
+    }
+
+    .cards-grid {
       display: grid;
       grid-template-columns: 1fr;
-      gap: 18px;
+      gap: 16px;
     }
 
     @media (min-width: 768px) {
-      .cards-scroll {
-        grid-template-columns: repeat(3, 1fr);
-      }
+      .cards-grid { grid-template-columns: repeat(3, 1fr); }
     }
 
     .loc-card {
       background: var(--surface);
       border: 1px solid var(--border);
-      border-radius: 20px;
+      border-radius: 18px;
       overflow: hidden;
     }
 
     .loc-img-wrap {
+      height: 190px;
+      background: linear-gradient(135deg, #1b3127 0%, #2f2416 100%);
       position: relative;
-      height: 210px;
     }
 
     .loc-img-wrap img {
       width: 100%;
       height: 100%;
       object-fit: cover;
+      display: block;
     }
 
     .loc-badge {
       position: absolute;
-      bottom: 12px;
-      left: 12px;
-      background: rgba(11, 17, 14, 0.82);
+      bottom: 10px;
+      left: 10px;
+      background: rgba(12, 19, 16, 0.85);
       color: #fff;
       font-size: 11px;
-      padding: 5px 10px;
+      padding: 4px 10px;
       border-radius: 8px;
       border: 1px solid var(--border);
     }
 
     .loc-body {
-      padding: 20px;
+      padding: 18px;
     }
 
     .loc-body h3 {
-      font-size: 24px;
+      font-size: 22px;
       margin-bottom: 8px;
     }
 
     .loc-body p {
-      font-size: 14px;
+      font-size: 13px;
       color: var(--text-muted);
-      margin-bottom: 14px;
+      margin-bottom: 12px;
     }
 
     .chips {
@@ -389,64 +352,120 @@
 
     .chip {
       font-size: 11px;
-      padding: 4px 10px;
-      border-radius: 20px;
+      padding: 4px 9px;
+      border-radius: 14px;
       background: var(--surface-light);
       color: var(--gold);
       border: 1px solid var(--border);
     }
 
-    /* Блок «Всё включено» */
-    .included-box {
+    /* Калькулятор */
+    .calc-box {
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: 22px;
-      padding: 26px 22px;
-    }
-
-    .inc-list {
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: 14px;
-      margin-top: 18px;
-    }
-
-    @media (min-width: 650px) {
-      .inc-list {
-        grid-template-columns: repeat(2, 1fr);
-      }
-    }
-
-    .inc-item {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      font-size: 14px;
-    }
-
-    .inc-icon {
-      width: 36px;
-      height: 36px;
-      border-radius: 10px;
-      background: var(--surface-light);
-      border: 1px solid var(--border);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      flex-shrink: 0;
-      font-size: 16px;
-    }
-
-    /* Интерактивный калькулятор */
-    .calc-box {
-      background: linear-gradient(160deg, var(--surface) 0%, var(--surface-light) 100%);
-      border: 1px solid var(--border);
-      border-radius: 24px;
-      padding: 24px 20px;
-      box-shadow: 0 20px 50px rgba(0,0,0,0.35);
+      padding: 22px 18px;
     }
 
     .calc-step {
-      margin-bottom: 22px;
+      margin-bottom: 20px;
     }
 
+    .calc-step-title {
+      font-size: 14px;
+      font-weight: 700;
+      margin-bottom: 10px;
+    }
+
+    .pill-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 8px;
+    }
+
+    @media (min-width: 650px) {
+      .pill-grid { grid-template-columns: repeat(3, 1fr); }
+    }
+
+    .select-card {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      padding: 13px 14px;
+      border-radius: 12px;
+      cursor: pointer;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .select-card.active {
+      border-color: var(--gold);
+      background: rgba(224, 163, 88, 0.14);
+    }
+
+    .select-card-name {
+      font-size: 13px;
+      font-weight: 600;
+    }
+
+    .select-card-price {
+      font-size: 13px;
+      color: var(--gold);
+      font-weight: 700;
+    }
+
+    .total-panel {
+      background: var(--bg);
+      border: 1px solid var(--gold);
+      border-radius: 16px;
+      padding: 18px;
+      text-align: center;
+    }
+
+    .total-amount {
+      font-family: Georgia, serif;
+      font-size: 38px;
+      font-weight: 700;
+      color: var(--gold);
+      margin: 4px 0 14px;
+    }
+
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 36px 0 46px;
+      text-align: center;
+    }
+
+    .footer-links {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-top: 18px;
+    }
+
+    @media (min-width: 600px) {
+      .footer-links { flex-direction: row; justify-content: center; }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="container nav-bar">
+      <div class="brand">VIP КОЧЕТЫ</div>
+      <div class="nav-actions">
+        <button class="theme-pill" onclick="toggleTheme()">
+          <span id="tIcon">☀️</span>
+          <span id="tText">День</span>
+        </button>
+        <a href="#calc" class="btn-sm">Бронь</a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="container">
+        <div class="hero-card">
+          <div class="hero-visual">
+            <div class="hero-tag">30 км от Краснодара • р. Кочеты</div>
